@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="red">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contract Cell Office Tool — New Coaching Complex, Kanpur Central, NCR. Free, private, browser-based productivity tools for PDF, Image editing and more. 100% local processing. Indian Railways.">
+  <meta name="keywords" content="Contract Cell, NCC Kanpur Central, Indian Railways, NCR, PDF Tools, Office Tools, Railway Office">
+  <meta name="author" content="Contract Cell, NCC Kanpur Central">
+  <title>Contract Cell Office Tool — New Coaching Complex, Kanpur Central, NCR</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Shared CSS Variables from pdf-tools -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ═══════ LANDING PAGE STYLES — GOVT/RAILWAY THEME ═══════ */
+
+    .landing-body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      position: relative;
+    }
+
+    /* ── Particle Canvas ── */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ── Content Overlay ── */
+    .landing-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ══════════ GOVT RAILWAY TOP STRIPE ══════════ */
+    .railway-stripe {
+      height: 6px;
+      background: linear-gradient(90deg, 
+        #FF6B00 0%, #FF6B00 20%, 
+        #FFFFFF 20%, #FFFFFF 40%, 
+        #138808 40%, #138808 60%, 
+        #000080 60%, #000080 80%,
+        #FF6B00 80%, #FF6B00 100%);
+      background-size: 200% 100%;
+      animation: stripeScroll 8s linear infinite;
+      position: relative;
+      z-index: 100;
+    }
+
+    @keyframes stripeScroll {
+      0% { background-position: 0% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* ══════════ TOP BAR — RAILWAY GOVT STYLE ══════════ */
+    .landing-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 32px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .landing-topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-railway-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.4));
+      animation: logoGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes logoGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 107, 0, 0.3)); }
+      50% { filter: drop-shadow(0 0 20px rgba(255, 107, 0, 0.7)); }
+    }
+
+    .topbar-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .topbar-brand-text .brand-main {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-brand-text .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .accent-dots-landing {
+      display: flex;
+      gap: 8px;
+    }
+
+    .accent-dot-landing {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .accent-dot-landing:hover {
+      transform: scale(1.2);
+    }
+
+    .accent-dot-landing.active {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .accent-dot-landing[data-color="blue"] { background: hsl(217, 91%, 60%); }
+    .accent-dot-landing[data-color="purple"] { background: hsl(263, 90%, 58%); }
+    .accent-dot-landing[data-color="red"] { background: hsl(0, 84%, 60%); }
+    .accent-dot-landing[data-color="green"] { background: hsl(160, 84%, 39%); }
+    .accent-dot-landing[data-color="orange"] { background: hsl(27, 96%, 54%); }
+    .accent-dot-landing[data-color="pink"] { background: hsl(330, 81%, 60%); }
+
+    .theme-toggle-landing {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-landing:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* ══════════ HERO SECTION — GRAND RAILWAY BRANDING ══════════ */
+    .hero {
+      text-align: center;
+      padding: 60px 24px 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Spotlight effect behind hero */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Railway Logo — Single Grand Logo */
+    .hero-logo-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+      animation: fadeInDown 0.8s ease;
+      position: relative;
+    }
+
+    .hero-logo-ring {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Outer rotating ring */
+    .hero-logo-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #FF6B00, #FFD700, #FF8C00, #138808, #000080, #FF6B00
+      );
+      animation: logoRingSpin 6s linear infinite;
+      z-index: 0;
+    }
+
+    /* Inner mask to make it a ring */
+    .hero-logo-ring::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: var(--bg-body);
+      z-index: 1;
+    }
+
+    @keyframes logoRingSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hero-logo-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: white;
+      padding: 6px;
+      position: relative;
+      z-index: 2;
+      animation: logoPulse 4s ease-in-out infinite;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 
+        0 0 20px rgba(255, 107, 0, 0.25),
+        0 0 60px rgba(255, 107, 0, 0.1),
+        inset 0 0 20px rgba(255, 107, 0, 0.05);
+    }
+
+    .hero-logo-img:hover {
+      transform: scale(1.1);
+      box-shadow: 
+        0 0 30px rgba(255, 107, 0, 0.45),
+        0 0 80px rgba(255, 107, 0, 0.2),
+        0 0 120px rgba(255, 107, 0, 0.1);
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { 
+        box-shadow: 0 0 20px rgba(255, 107, 0, 0.25), 0 0 60px rgba(255, 107, 0, 0.1); 
+        transform: scale(1); 
+      }
+      50% { 
+        box-shadow: 0 0 30px rgba(255, 107, 0, 0.4), 0 0 80px rgba(255, 107, 0, 0.2); 
+        transform: scale(1.03); 
+      }
+    }
+
+    /* Glow dots orbiting the logo */
+    .logo-orbit-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      z-index: 3;
+    }
+
+    .logo-orbit-dot:nth-child(2) {
+      animation: orbitDot 5s linear infinite;
+    }
+
+    .logo-orbit-dot:nth-child(3) {
+      animation: orbitDot 5s linear infinite 2.5s;
+      background: #FFD700;
+      box-shadow: 0 0 12px #FFD700;
+    }
+
+    @keyframes orbitDot {
+      0% { top: -4px; left: 50%; transform: translateX(-50%); }
+      25% { top: 50%; left: calc(100% + 4px); transform: translateY(-50%); }
+      50% { top: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
+      75% { top: 50%; left: -12px; transform: translateY(-50%); }
+      100% { top: -4px; left: 50%; transform: translateX(-50%); }
+    }
+
+    /* Official Badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 22px;
+      border-radius: 100px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-light);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      animation: fadeInDown 0.6s ease;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero-badge .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: hsl(160, 84%, 39%);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    /* NCC Title — Big Bold */
+    .ncc-title-block {
+      margin-bottom: 16px;
+      animation: fadeInUp 0.8s ease 0.1s both;
+    }
+
+    .ncc-title-main {
+      font-family: 'Playfair Display', 'Outfit', serif;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #FF6B00 0%, #FFD700 40%, #FF8C00 70%, #FF6B00 100%);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: goldShimmer 4s ease infinite;
+      text-shadow: none;
+      margin-bottom: 6px;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .ncc-title-sub {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Main Title */
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 50%, var(--accent-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 660px;
+      margin: 0 auto 28px;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+
+    /* Typewriter Effect for tagline */
+    .typewriter-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-family: 'Inter', monospace;
+      font-weight: 500;
+      animation: fadeInUp 0.8s ease 0.4s both;
+      margin-bottom: 12px;
+    }
+
+    .typewriter-text {
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--accent);
+      animation: typewriter 4s steps(55) 1s 1 normal both, blink 0.75s step-end infinite;
+    }
+
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .hero-privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+
+    .hero-privacy i {
+      color: hsl(160, 84%, 39%);
+    }
+
+    .scroll-indicator {
+      margin: 40px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      animation: fadeInUp 0.8s ease 0.6s both;
+      width: fit-content;
+    }
+
+    .scroll-indicator:hover {
+      color: var(--accent);
+    }
+
+    .scroll-arrow-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      animation: float-down 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.3s ease;
+    }
+
+    .scroll-indicator:hover .scroll-arrow-box {
+      background: var(--accent-bg);
+      border-color: var(--accent-light);
+    }
+
+    @keyframes float-down {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(12px); }
+    }
+
+    /* ══════════ STATS TICKER ══════════ */
+    .stats-ticker {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 24px 24px 10px;
+      max-width: 900px;
+      margin: 0 auto;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+
+    .stat-item {
+      text-align: center;
+      position: relative;
+    }
+
+    .stat-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .stat-item + .stat-item::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 32px;
+      background: var(--border-color);
+    }
+
+    /* ══════════ TOOLS GRID ══════════ */
+    .tools-section {
+      padding: 40px 24px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tools-section-title {
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: var(--text-primary);
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .tool-card-landing {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .tool-card-landing::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--accent-gradient);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .tool-card-landing:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 60px -15px hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.3);
+    }
+
+    .tool-card-landing:hover::before {
+      opacity: 0.05;
+    }
+
+    .tool-card-landing .card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tool-card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-light);
+      transition: all 0.3s ease;
+    }
+
+    .tool-card-landing:hover .tool-card-icon {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      transform: scale(1.05);
+    }
+
+    .tool-card-icon i {
+      color: var(--accent);
+    }
+
+    .tool-card-landing:hover .tool-card-icon i {
+      color: white;
+    }
+
+    .tool-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .tool-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .tool-card-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-card-feature {
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .tool-card-landing.coming-soon {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .tool-card-landing.coming-soon:hover {
+      transform: none;
+      border-color: var(--glass-border);
+      box-shadow: none;
+    }
+
+    .coming-soon-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .tool-card-arrow {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      transition: all 0.3s ease;
+      z-index: 1;
+    }
+
+    .tool-card-landing:hover .tool-card-arrow {
+      background: var(--accent);
+      color: white;
+      transform: translateX(4px);
+    }
+
+    /* ══════════ FLOATING PARTICLES DECORATIONS ══════════ */
+    .floating-decor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.04;
+    }
+
+    .floating-decor.decor-1 {
+      top: 15%;
+      right: 5%;
+      width: 200px;
+      height: 200px;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      animation: floatSpin 20s linear infinite;
+    }
+
+    .floating-decor.decor-2 {
+      bottom: 20%;
+      left: 3%;
+      width: 150px;
+      height: 150px;
+      border: 3px solid var(--accent);
+      border-radius: 30%;
+      animation: floatSpin 15s linear infinite reverse;
+    }
+
+    @keyframes floatSpin {
+      0% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(180deg) translateY(-20px); }
+      100% { transform: rotate(360deg) translateY(0); }
+    }
+
+    /* ══════════ FOOTER ══════════ */
+    .landing-footer {
+      text-align: center;
+      padding: 40px 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-brand {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand .salman {
+      color: var(--accent);
+      font-weight: 800;
+      position: relative;
+    }
+
+    .footer-brand .salman::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent-gradient);
+      border-radius: 2px;
+      animation: shimmer 2s infinite;
+    }
+
+    .footer-heart {
+      color: hsl(0, 84%, 60%);
+      display: inline-block;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.25); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+    }
+
+    .footer-privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: hsla(160, 84%, 39%, 0.1);
+      border: 1px solid hsla(160, 84%, 39%, 0.2);
+      color: hsl(160, 84%, 39%);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Railway bottom stripe */
+    .railway-stripe-bottom {
+      height: 4px;
+      background: linear-gradient(90deg, 
+        #FF6B00 0%, #FF6B00 25%, 
+        #FFFFFF 25%, #FFFFFF 50%, 
+        #138808 50%, #138808 75%, 
+        #000080 75%, #000080 100%);
+      background-size: 200% 100%;
+      animation: stripeScroll 8s linear infinite;
+    }
+
+    .footer-govt-text {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+      opacity: 0.7;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+      0% { opacity: 0.5; }
+      50% { opacity: 1; }
+      100% { opacity: 0.5; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero { padding: 40px 16px 20px; }
+      .hero h1 { font-size: 2rem; }
+      .ncc-title-main { font-size: 1.5rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .landing-topbar { padding: 10px 16px; }
+      .accent-dots-landing { gap: 5px; }
+      .accent-dot-landing { width: 16px; height: 16px; }
+      .hero-logo-ring { width: 120px; height: 120px; }
+      .hero-logo-img { width: 112px; height: 112px; }
+      .stats-ticker { gap: 24px; }
+      .stat-number { font-size: 1.5rem; }
+      .stat-item + .stat-item::before { left: -12px; }
+      .topbar-railway-logo { width: 36px; height: 36px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-logo-ring { width: 100px; height: 100px; }
+      .hero-logo-img { width: 92px; height: 92px; }
+      .stats-ticker { gap: 16px; }
+      .stat-item + .stat-item::before { display: none; }
+    }
+  </style>
+</head>
+<body class="landing-body">
+
+  <!-- Floating Decorative Elements -->
+  <div class="floating-decor decor-1"></div>
+  <div class="floating-decor decor-2"></div>
+
+  <!-- Particle Canvas Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Content -->
+  <div class="landing-content">
+
+    <!-- Railway Tricolor Stripe -->
+    <div class="railway-stripe"></div>
+
+    <!-- Top Bar -->
+    <div class="landing-topbar">
+      <div class="landing-topbar-brand">
+        <img src="images/railway-logo.png" alt="Indian Railways" class="topbar-railway-logo">
+        <div class="topbar-brand-text">
+          <span class="brand-main">Contract Cell Office Tool</span>
+          <span class="brand-sub">NCC • Kanpur Central • NCR</span>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <div class="accent-dots-landing">
+          <div class="accent-dot-landing active" data-color="blue"></div>
+          <div class="accent-dot-landing" data-color="purple"></div>
+          <div class="accent-dot-landing" data-color="red"></div>
+          <div class="accent-dot-landing" data-color="green"></div>
+          <div class="accent-dot-landing" data-color="orange"></div>
+          <div class="accent-dot-landing" data-color="pink"></div>
+        </div>
+        <button class="theme-toggle-landing" id="themeToggle" title="Toggle Theme">
+          <i data-lucide="moon" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <!-- Railway Logo -->
+      <div class="hero-logo-wrapper">
+        <div class="hero-logo-ring">
+          <div class="logo-orbit-dot"></div>
+          <div class="logo-orbit-dot"></div>
+          <img src="images/railway-emblem.png" alt="Indian Railways — भारतीय रेल" class="hero-logo-img">
+        </div>
+      </div>
+
+      <!-- Official Badge -->
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        भारतीय रेल — Indian Railways
+      </div>
+
+      <!-- NCC Title Block -->
+      <div class="ncc-title-block">
+        <div class="ncc-title-main">New Coaching Complex</div>
+        <div class="ncc-title-main" style="font-size: clamp(1.5rem, 3.5vw, 2.6rem);">Kanpur Central, NCR</div>
+        <div class="ncc-title-sub">North Central Railway</div>
+      </div>
+
+      <!-- Main Title -->
+      <h1>Contract Cell Office Tool</h1>
+      <p>Professional-grade productivity tools for Indian Railways offices. Runs entirely in your browser — no installation, no cloud uploads, no subscriptions. Complete privacy guaranteed.</p>
+
+      <!-- Typewriter Tagline -->
+      <div class="typewriter-wrapper">
+        <i data-lucide="terminal" style="width:16px;height:16px;color:var(--accent);flex-shrink:0;"></i>
+        <span class="typewriter-text">सभी फ़ाइलें आपके ब्राउज़र में ही प्रोसेस होती हैं — 100% प्राइवेट</span>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <div class="hero-privacy">
+          <i data-lucide="shield-check" style="width:20px;height:20px;"></i>
+          <span>All processing happens locally — <strong>Zero cloud dependency</strong></span>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" onclick="document.querySelector('.tools-section').scrollIntoView({behavior: 'smooth'})">
+        <span style="letter-spacing: 0.5px; text-transform: uppercase; font-size: 0.75rem;">Explore Tools</span>
+        <div class="scroll-arrow-box">
+          <i data-lucide="chevron-down" style="width:24px;height:24px;"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Ticker -->
+    <div class="stats-ticker">
+      <div class="stat-item">
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">Pro Tools</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="100">0</div>
+        <div class="stat-label">% Private</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="2">0</div>
+        <div class="stat-label">OCR Languages</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Files Processed</div>
+      </div>
+    </div>
+
+    <!-- Tools Grid -->
+    <section class="tools-section">
+      <div class="tools-section-title">Choose Your Tool Suite</div>
+      <div class="tools-grid">
+
+        <!-- PDF Tools Card -->
+        <a href="pdf-tools.html" class="tool-card-landing" id="pdfToolCard">
+          <div class="card-content">
+            <div class="tool-card-icon">
+              <i data-lucide="file-text" style="width:28px;height:28px;"></i>
+            </div>
+            <div class="tool-card-title">PDF Pro Tools</div>
+            <div class="tool-card-desc">Complete PDF editing suite with 40+ tools — merge, split, compress, OCR, watermark, annotate, convert, and more.</div>
+            <div class="tool-card-features">
+              <span class="tool-card-feature">Merge & Split</span>
+              <span class="tool-card-feature">Compress</span>
+              <span class="tool-card-feature">OCR हिं/EN</span>
+              <span class="tool-card-feature">Watermark</span>
+              <span class="tool-card-feature">Edit</span>
+              <span class="tool-card-feature">Convert</span>
+              <span class="tool-card-feature">10+ Tools</span>
+            </div>
+          </div>
+          <div class="tool-card-arrow">
+            <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+          </div>
+        </a>
+
+        <!-- Image Tools Card (Coming Soon) -->
+        <div class="tool-card-landing coming-soon" id="imageToolCard">
+          <div class="card-content">
+            <div class="tool-card-icon">
+              <i data-lucide="image" style="width:28px;height:28px;"></i>
+            </div>
+            <div class="tool-card-title">Image Tools</div>
+            <div class="tool-card-desc">Resize, crop, compress, convert, add filters, watermark, and batch process images — all in the browser.</div>
+            <div class="tool-card-features">
+              <span class="tool-card-feature">Resize</span>
+              <span class="tool-card-feature">Crop</span>
+              <span class="tool-card-feature">Compress</span>
+              <span class="tool-card-feature">Filters</span>
+              <span class="tool-card-feature">Convert</span>
+            </div>
+            <div class="coming-soon-badge">🚧 Coming Soon</div>
+          </div>
+        </div>
+
+        <!-- More Tools Placeholder -->
+        <div class="tool-card-landing coming-soon" id="moreToolsCard">
+          <div class="card-content">
+            <div class="tool-card-icon">
+              <i data-lucide="layout-grid" style="width:28px;height:28px;"></i>
+            </div>
+            <div class="tool-card-title">More Tools</div>
+            <div class="tool-card-desc">Additional productivity tools coming soon — document converters, calculators, and business utilities for Railway offices.</div>
+            <div class="tool-card-features">
+              <span class="tool-card-feature">Docs</span>
+              <span class="tool-card-feature">Calculators</span>
+              <span class="tool-card-feature">Utilities</span>
+            </div>
+            <div class="coming-soon-badge">🚧 Coming Soon</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <div class="footer-brand">
+        Created with <span class="footer-heart">❤️</span> by <span class="salman">Salman</span>
+      </div>
+      <div style="margin-top:4px; color: var(--text-muted); font-size: 0.8rem;">
+        Contract Cell — New Coaching Complex, Kanpur Central, NCR
+      </div>
+      <div class="footer-privacy">
+        <i data-lucide="lock" style="width:14px;height:14px;"></i>
+        Your files never leave your browser. 100% private. Zero tracking.
+      </div>
+      <div class="footer-govt-text">
+        भारतीय रेल • Indian Railways • Ministry of Railways, Government of India
+      </div>
+    </footer>
+
+    <!-- Bottom Railway Stripe -->
+    <div class="railway-stripe-bottom"></div>
+
+  </div>
+
+  <!-- Particle Animation -->
+  <script src="js/particles.js"></script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const root = document.documentElement;
+      let theme = localStorage.getItem('pdf-tool-theme-v2') || 'dark';
+      let accent = localStorage.getItem('pdf-tool-accent-v2') || 'red';
+
+      // Apply saved theme
+      function applyTheme(t) {
+        theme = t;
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('pdf-tool-theme-v2', t);
+        const icon = document.querySelector('#themeToggle i');
+        if (icon) {
+          icon.setAttribute('data-lucide', t === 'dark' ? 'sun' : 'moon');
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      }
+
+      function applyAccent(color) {
+        accent = color;
+        root.setAttribute('data-accent', color);
+        localStorage.setItem('pdf-tool-accent-v2', color);
+        document.querySelectorAll('.accent-dot-landing').forEach(d => {
+          d.classList.toggle('active', d.dataset.color === color);
+        });
+      }
+
+      // Init
+      applyTheme(theme);
+      applyAccent(accent);
+
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Accent dots
+      document.querySelectorAll('.accent-dot-landing').forEach(dot => {
+        dot.addEventListener('click', () => applyAccent(dot.dataset.color));
+      });
+
+      // Lucide icons
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      // Init particles
+      ParticleNetwork.init('particleCanvas', {
+        particleCount: 120,
+        lineDistance: 140,
+        mouseDistance: 180,
+        speed: 0.35
+      });
+
+      // ── Counter Animation ──
+      function animateCounters() {
+        document.querySelectorAll('.stat-number[data-target]').forEach(counter => {
+          const target = +counter.dataset.target;
+          const duration = 2000;
+          const start = performance.now();
+          function update(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.round(target * eased);
+            if (progress < 1) requestAnimationFrame(update);
+            else counter.textContent = target;
+          }
+          requestAnimationFrame(update);
+        });
+      }
+
+      // Trigger counters when stats section is visible
+      const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            statsObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+
+      const statsTicker = document.querySelector('.stats-ticker');
+      if (statsTicker) statsObserver.observe(statsTicker);
+
+      // ── Scroll reveal for cards ──
+      const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.tool-card-landing').forEach((card, i) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = `all 0.6s cubic-bezier(0.4, 0, 0.2, 1) ${i * 0.15}s`;
+        cardObserver.observe(card);
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
