@@ -1,0 +1,6 @@
+{
+  "name":"ncccnb",
+  "pages_build_output_dir":"./portal",
+  "compatibility_date":"2026-06-27",
+  "services":[{"binding":"APP","service":"cnb-depot"}]
+}
